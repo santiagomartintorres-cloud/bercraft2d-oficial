@@ -1,0 +1,12 @@
+BERCRAFT 2D — AVISO DE USO
+
+Este archivo es un espacio para incorporar los términos de licencia definitivos del juego.
+
+Antes de distribuir el juego, completá este documento con:
+- Nombre público o seudónimo del titular del proyecto.
+- Qué usos se permiten.
+- Qué usos no se permiten.
+- Condiciones para redistribuir o modificar el juego.
+- Un canal de contacto exclusivo del proyecto, si corresponde.
+
+No publiques datos personales en este documento. Este texto no constituye una licencia legal completa.
