@@ -1,0 +1,37 @@
+name: Protección del sitio público
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit-public-files:
+    name: Revisar que no se filtren archivos privados
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Bloquear código, instaladores, archivos comprimidos y claves
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          blocked="$(git ls-files | grep -Ei '(^|/)(src|source|secrets|private|backups?)(/|$)|(^|/)\.env($|\.)|\.(java|class|jar|war|rar|7z|zip|exe|msi|dll|pdb|p12|pfx|jks|keystore|pem|key)$' || true)"
+
+          if [[ -n "$blocked" ]]; then
+            echo "::error::El sitio público contiene archivos que no deben publicarse:"
+            printf '%s\n' "$blocked"
+            echo "::error::Mové el código y los instaladores fuera del repositorio del sitio."
+            exit 1
+          fi
+
+          echo "Control correcto: no se encontraron fuentes, instaladores, archivos comprimidos ni claves privadas.";
