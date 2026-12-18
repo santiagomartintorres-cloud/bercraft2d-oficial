@@ -3,51 +3,155 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="BerCraft 2D: aventura, exploración y construcción en un mundo 2D.">
+  <meta name="description" content="BerCraft 2D: sandbox independiente de exploración, construcción y supervivencia en 2D.">
+  <meta property="og:title" content="BerCraft 2D — Tu mundo, tus aventuras">
+  <meta property="og:description" content="Explorá, construí y sobreviví en mundos 2D generados para cada aventura.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0b120e">
   <title>BerCraft 2D — Sitio oficial</title>
-  <link rel="stylesheet" href="styles.css">
+  <style>
+    :root{--bg:#0b120e;--panel:#142119;--panel2:#1b2c20;--line:#31533a;--green:#76e06d;--green2:#319344;--text:#eef6eb;--muted:#b0c4ae;--gold:#f0c66a;--shadow:#050a07}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:82px}
+    body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,"Segoe UI",sans-serif}
+    a{color:var(--green)}
+    button,a{ -webkit-tap-highlight-color:transparent }
+    :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+    .top{position:sticky;top:0;z-index:10;background:#0b120ef2;border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+    .nav{max-width:1120px;margin:auto;min-height:72px;padding:12px 22px;display:flex;align-items:center;gap:24px}
+    .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--text);font-weight:950;letter-spacing:.08em;font-size:13px;white-space:nowrap}
+    .brand-mark{width:38px;height:38px;display:grid;place-items:center;background:linear-gradient(145deg,#91e975,#318a3d);border:3px solid #183d20;box-shadow:inset -4px -4px #0003;font-weight:1000;color:#102214;font-size:22px}
+    .navlinks{margin-left:auto;display:flex;gap:20px;align-items:center}
+    .navlinks a{text-decoration:none;color:var(--muted);font-size:13px;font-weight:700}
+    .navlinks a:hover{color:var(--green)}
+    .hero{position:relative;min-height:620px;display:grid;align-items:center;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 75% 20%,#225b49 0,transparent 34%),linear-gradient(140deg,#122a33,#142b29 48%,#172c1b)}
+    .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#09110df2 0%,#09110dce 47%,#09110d20 100%);z-index:1}
+    .hero-art{position:absolute;inset:0 0 0 auto;width:min(72%,1000px);height:100%;object-fit:cover;object-position:center;opacity:.88}
+    .hero-inner{position:relative;z-index:2;width:min(1120px,100%);margin:auto;padding:84px 22px}
+    .kicker{color:var(--green);font-weight:900;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+    h1,h2,h3,p{margin-top:0}
+    h1{font-size:clamp(44px,7vw,78px);line-height:.98;letter-spacing:-.06em;margin:20px 0}
+    h1 span{color:var(--green)}
+    .intro{max-width:570px;color:#d0dfd0;font-size:18px}
+    .actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+    .btn{display:inline-flex;justify-content:center;align-items:center;padding:13px 18px;border:2px solid #244c2b;background:var(--green2);color:white;text-decoration:none;font-size:12px;font-weight:950;letter-spacing:.08em;box-shadow:0 5px 0 #0a2410}
+    .btn.secondary{background:#17271d;border-color:#426348}
+    .btn.disabled{background:#344338;border-color:#29372c;color:#c2cbbf;box-shadow:none;cursor:not-allowed}
+    .release-note{margin-top:16px;color:var(--gold);font-size:13px;max-width:540px}
+    .wrap{max-width:1120px;margin:auto;padding:82px 22px}
+    h2{font-size:clamp(28px,4vw,42px);line-height:1.1;letter-spacing:-.04em;margin-bottom:14px}
+    .lead{color:var(--muted);max-width:700px;margin-bottom:34px}
+    .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .card{background:linear-gradient(145deg,var(--panel),#101a14);border:1px solid var(--line);padding:23px;min-height:180px;box-shadow:0 5px 0 var(--shadow)}
+    .card .icon{font-size:26px;margin-bottom:14px}
+    .card h3{font-size:17px;color:var(--green);margin-bottom:7px}
+    .card p{color:var(--muted);font-size:14px;margin:0}
+    .band{background:#101a14;border-block:1px solid var(--line)}
+    .release{display:grid;grid-template-columns:1fr auto;align-items:center;gap:24px;border:1px solid var(--green2);background:var(--panel);padding:28px;box-shadow:0 6px 0 var(--shadow)}
+    .version{color:var(--green);font-weight:950;letter-spacing:.16em;font-size:11px}
+    .release h3{font-size:24px;margin:8px 0}
+    .release p{color:var(--muted);margin:0}
+    .status{display:inline-block;padding:8px 11px;border:1px solid #8d7740;color:var(--gold);font-size:11px;font-weight:900;letter-spacing:.08em;white-space:nowrap}
+    .art-note{font-size:12px;color:#879889;margin-top:17px}
+    .faq details{border-bottom:1px solid var(--line);padding:17px 0}
+    .faq summary{font-weight:800;cursor:pointer}
+    .faq details p{color:var(--muted);margin:10px 0 0}
+    footer{padding:42px 22px;background:#070d09;border-top:1px solid var(--line);color:#9bad9a;text-align:center;font-size:13px}
+    footer p{max-width:840px;margin:12px auto}
+    .foot-links{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+    @media(max-width:760px){.nav{align-items:flex-start;flex-direction:column;gap:10px}.navlinks{margin:0;gap:13px;flex-wrap:wrap}.hero{min-height:640px}.hero-art{width:100%;opacity:.48}.hero:before{background:linear-gradient(90deg,#09110de8,#09110d9c)}.grid{grid-template-columns:1fr}.release{grid-template-columns:1fr}.status{justify-self:start}.wrap{padding:60px 20px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
 </head>
 <body>
 <header class="top">
-  <a class="brand" href="#">BERCRAFT <span>2D</span></a>
-  <nav><a href="#juego">El juego</a><a href="#galeria">Galería</a><a href="#novedades">Novedades</a></nav>
+  <div class="nav">
+    <a class="brand" href="#inicio"><span class="brand-mark">B</span><span>BERCRAFT 2D</span></a>
+    <nav class="navlinks" aria-label="Principal">
+      <a href="#juego">El juego</a><a href="#caracteristicas">Características</a><a href="#version">Versión</a><a href="#comunidad">Participá</a><a href="#faq">Ayuda</a>
+    </nav>
+  </div>
 </header>
 <main>
-  <section class="hero">
-    <div class="hero-copy">
-      <p class="eyebrow">AVENTURA · EXPLORACIÓN · CONSTRUCCIÓN</p>
+  <section class="hero" id="inicio">
+    <img class="hero-art" src="assets/bercraft-cover.svg" alt="Ilustración conceptual de un mundo pixel-art de BerCraft 2D">
+    <div class="hero-inner">
+      <div class="kicker">Aventura · Exploración · Construcción</div>
       <h1>Tu mundo.<br><span>Tus aventuras.</span></h1>
-      <p>Explorá biomas, reuní recursos, construí tu refugio y descubrí todo lo que esconde BerCraft 2D.</p>
-      <a class="button" href="#juego">Conocer el juego</a>
-    </div>
-    <div class="pixel-scene" aria-label="Paisaje pixel art ilustrativo">
-      <div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div>
-      <div class="mountains"></div><div class="ground"></div>
-      <div class="tree tree1"></div><div class="tree tree2"></div>
-      <div class="block b1"></div><div class="block b2"></div><div class="block b3"></div>
+      <p class="intro">Explorá biomas, reuní recursos, fabricá herramientas y construí tu propio refugio en un sandbox independiente de aventuras en 2D.</p>
+      <div class="actions">
+        <span class="btn disabled" aria-disabled="true">GRATUITO AL COMPLETARSE</span>
+        <a class="btn secondary" href="#caracteristicas">CONOCER EL JUEGO</a>
+      </div>
+      <p class="release-note">BerCraft 2D todavía está en desarrollo. Cuando el juego esté terminado, se podrá descargar gratis y habrá una opción de donación voluntaria.</p>
     </div>
   </section>
-  <section id="juego" class="section">
-    <p class="eyebrow">ACERCA DEL JUEGO</p><h2>Construí tu propia aventura</h2>
-    <p class="intro">BerCraft 2D es un juego de exploración y construcción en dos dimensiones. Recolectá materiales, fabricá objetos, recorré distintos entornos y transformá el mundo a tu manera.</p>
-    <div class="cards">
-      <article><b>Exploración</b><p>Descubrí paisajes, cuevas y diferentes biomas.</p></article>
-      <article><b>Construcción</b><p>Reuní bloques y diseñá tus propias estructuras.</p></article>
-      <article><b>Supervivencia</b><p>Prepará recursos y organizá tu aventura.</p></article>
+
+  <section class="wrap" id="juego">
+    <div class="kicker">Acerca del juego</div>
+    <h2>Construí tu propia aventura</h2>
+    <p class="lead">BerCraft 2D combina exploración, minería, fabricación y supervivencia. Cada mundo es una oportunidad para descubrir recursos, diseñar construcciones y explorar nuevos lugares.</p>
+  </section>
+
+  <section class="band" id="caracteristicas">
+    <div class="wrap">
+      <div class="kicker">Lo que podés hacer</div>
+      <h2>Un mundo lleno de posibilidades</h2>
+      <p class="lead">Estas son algunas de las mecánicas incluidas en la versión VE30.</p>
+      <div class="grid">
+        <article class="card"><div class="icon">🧭</div><h3>Exploración</h3><p>Recorré mundos generados, cuevas, estructuras y diferentes entornos.</p></article>
+        <article class="card"><div class="icon">🧱</div><h3>Construcción</h3><p>Recolectá bloques y materiales para crear refugios y construcciones.</p></article>
+        <article class="card"><div class="icon">⚒️</div><h3>Fabricación</h3><p>Prepará herramientas, objetos y equipamiento con los recursos obtenidos.</p></article>
+        <article class="card"><div class="icon">🍖</div><h3>Supervivencia</h3><p>Administrá salud, hambre, hidratación y otros recursos del personaje.</p></article>
+        <article class="card"><div class="icon">🌲</div><h3>Biomas</h3><p>Descubrí bosques, desiertos, junglas, pantanos y otros paisajes.</p></article>
+        <article class="card"><div class="icon">🔮</div><h3>Dimensión RESDE</h3><p>Explorá una dimensión alternativa con materiales y estructuras especiales.</p></article>
+      </div>
+      <p class="art-note">La imagen principal es una ilustración conceptual; no representa una captura directa del juego.</p>
     </div>
   </section>
-  <section id="galeria" class="section gallery">
-    <p class="eyebrow">GALERÍA</p><h2>Un mundo por descubrir</h2>
-    <p>Estas ilustraciones son espacios de muestra. Reemplazalas por capturas reales del juego antes de anunciarlo.</p>
-    <div class="shots"><div class="shot s1">MUNDO 2D</div><div class="shot s2">BIOMAS</div><div class="shot s3">CONSTRUCCIÓN</div></div>
+
+  <section class="wrap" id="comunidad">
+    <div class="kicker">Comunidad</div>
+    <h2>Ayudanos a mejorar BerCraft 2D</h2>
+    <p class="lead">BerCraft 2D sigue en desarrollo. Queremos escuchar a quienes lo prueben: reportá errores, contanos qué te gustaría mejorar y compartí tus ideas para próximas versiones.</p>
+    <div class="grid">
+      <article class="card"><div class="icon">🐞</div><h3>Reportar un error</h3><p>Contanos qué pasó, cómo reproducirlo y qué esperabas que ocurriera.</p><p style="margin-top:16px"><a class="btn" href="https://github.com/santiagomartintorres-cloud/bercraft2d-oficial/issues/new?template=reporte-error.yml">REPORTAR ERROR</a></p></article>
+      <article class="card"><div class="icon">💡</div><h3>Proponer una mejora</h3><p>Compartí ideas de mecánicas, bloques, criaturas, biomas o mejoras de calidad de vida.</p><p style="margin-top:16px"><a class="btn" href="https://github.com/santiagomartintorres-cloud/bercraft2d-oficial/issues/new?template=sugerencia.yml">ENVIAR IDEA</a></p></article>
+      <article class="card"><div class="icon">🧪</div><h3>Beta pública</h3><p>La versión de pruebas se publicará cuando el instalador se haya preparado y verificado. Todavía no hay un archivo público para descargar.</p></article>
+    </div>
+    <p class="art-note">Al reportar errores, no publiques contraseñas, datos personales ni partidas guardadas. La participación es voluntaria; el código fuente permanece privado.</p>
   </section>
-  <section id="novedades" class="section update">
-    <p class="eyebrow">DESARROLLO</p><h2>Versión VE30</h2>
-    <p>BerCraft 2D continúa en desarrollo. Esta web será el punto de información para novedades, capturas y futuras descargas oficiales.</p>
-    <p class="notice">La descarga todavía no está disponible. Volvé a consultar cuando se publique una versión oficial.</p>
+
+  <section class="wrap" id="version">
+    <div class="kicker">Versión de desarrollo</div>
+    <h2>BerCraft 2D VE30.0.5</h2>
+    <article class="release">
+      <div>
+        <div class="version">EDICIÓN WINDOWS PC</div>
+        <h3>Versión de desarrollo · pruebas internas</h3>
+        <p>VE30.0.5 es una versión de pruebas internas. El juego todavía no se anuncia como terminado ni está disponible para descarga pública.</p>
+      </div>
+      <span class="status">PUBLICACIÓN EN PREPARACIÓN</span>
+    </article>
+  </section>
+
+  <section class="band faq" id="faq">
+    <div class="wrap">
+      <div class="kicker">Ayuda</div>
+      <h2>Preguntas frecuentes</h2>
+      <details><summary>¿En qué sistema funciona?</summary><p>La versión que se está preparando está destinada a Windows PC.</p></details>
+      <details><summary>¿Puedo crear varios mundos?</summary><p>Sí. El juego dispone de mundos independientes y partidas guardadas por separado.</p></details>
+      <details><summary>¿Puedo compartir videos y capturas?</summary><p>Sí, siempre que respetes los derechos sobre el juego y los materiales de terceros.</p></details>
+      <details><summary>¿Cuándo estará disponible?</summary><p>Cuando el desarrollo esté terminado y se hayan completado las pruebas finales.</p></details>
+      <details><summary>¿Cuánto costará?</summary><p>La versión inicial será gratuita. Habrá una opción de donación voluntaria para quienes quieran apoyar el desarrollo.</p></details>
+    </div>
   </section>
 </main>
-<footer><span>© 2026 BerCraft 2D</span><span>Sitio del proyecto</span></footer>
-<script src="script.js"></script>
+<footer>
+  <div class="brand" style="justify-content:center"><span class="brand-mark">B</span><span>BERCRAFT 2D</span></div>
+  <p>BerCraft 2D es un videojuego independiente. No está afiliado, patrocinado ni respaldado por Mojang Studios o Microsoft. Las marcas y materiales de terceros pertenecen a sus respectivos titulares.</p>
+  <div class="foot-links"><a href="https://github.com/santiagomartintorres-cloud/bercraft2d-oficial">Repositorio del sitio</a><a href="mailto:MARTINMIRABILEYT@GMAIL.COM">Contacto</a></div>
+  <p>© 2026 BerCraft 2D. Los derechos sobre los elementos originales corresponden a sus respectivos titulares.</p>
+</footer>
 </body>
 </html>

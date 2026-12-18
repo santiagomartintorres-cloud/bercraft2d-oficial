@@ -1,16 +1,29 @@
-# BerCraft 2D — Sitio web
+# BerCraft 2D — Sitio oficial
 
-Sitio estático preparado para GitHub Pages.
+Sitio público del videojuego independiente BerCraft 2D.
 
-## Publicar
-1. Subí `index.html`, `styles.css`, `script.js`, `LICENCIA.txt` y `README.md` a la raíz del repositorio.
-2. En GitHub abrí **Settings → Pages**.
-3. En **Build and deployment**, elegí **Deploy from a branch**.
-4. Seleccioná la rama `main` y la carpeta `/(root)`, y guardá.
+## Publicación actual
 
-## Antes de anunciar el sitio
-- Reemplazá las ilustraciones de muestra por capturas reales del juego.
-- Completá y revisá `LICENCIA.txt`.
-- Agregá un enlace de descarga cuando exista una versión oficial publicada.
+- Versión presentada: **VE30.0.5**.
+- Plataforma de la versión: Windows PC.
+- Estado de la descarga: **en preparación**.
+- El enlace se habilitará únicamente cuando se publique el instalador final y se complete la licencia que corresponda.
+- La ilustración de portada es conceptual; no debe presentarse como captura de gameplay.
 
-El sitio no recopila datos personales ni procesa pagos.
+## Publicar cambios
+
+La rama principal es `main`. Los cambios propuestos deben pasar por Pull Request y por el control de archivos públicos configurado en GitHub Actions.
+
+## Separación de archivos
+
+Este repositorio es público y contiene únicamente material preparado para el sitio. No subir código fuente Java, archivos de compilación, JAR, EXE, MSI, archivos comprimidos, secretos ni certificados privados.
+
+El código fuente y los recursos de desarrollo deben permanecer en el repositorio privado del proyecto.
+
+## Monetización
+
+La página no procesa pagos. Para ventas y entrega de archivos se evaluará una tienda para juegos independientes (por ejemplo, itch.io). No publicar precios ni enlaces de pago hasta completar la configuración de cobros, identidad fiscal y condiciones de venta.
+
+## Contacto
+
+El correo público configurado es el del proyecto. Si se cambia, actualizarlo antes de publicar.

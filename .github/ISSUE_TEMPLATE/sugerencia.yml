@@ -1,0 +1,44 @@
+name: Enviar una sugerencia
+description: Proponé una función o mejora para futuras versiones.
+title: "[Idea]: "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Las sugerencias son voluntarias. Explicá el problema o la experiencia que te gustaría mejorar.
+  - type: input
+    id: area
+    attributes:
+      label: ¿Qué parte del juego querés mejorar?
+      placeholder: "Construcción, inventario, criaturas, biomas..."
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: ¿Qué problema o necesidad resolvería?
+      placeholder: Contanos qué te gustaría poder hacer o qué resulta difícil.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: ¿Cómo imaginás la mejora?
+      placeholder: Describí tu idea con tus propias palabras.
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Ejemplos o detalles (opcional)
+      description: No compartas contenido de terceros si no tenés permiso.
+    validations:
+      required: false
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Confirmación
+      options:
+        - label: Entiendo que enviar una sugerencia no garantiza que se implemente y que conservo los derechos que correspondan sobre mi aporte.
+          required: true
