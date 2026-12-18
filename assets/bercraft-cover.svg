@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" role="img" aria-labelledby="title desc">
+<title id="title">BerCraft 2D — mundo pixel-art</title>
+<desc id="desc">Ilustración conceptual de un paisaje de fantasía pixel-art con bosques, montañas, lago, portal y un explorador.</desc>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#143a70"/><stop offset=".48" stop-color="#f28a52"/><stop offset=".72" stop-color="#f7c76b"/><stop offset="1" stop-color="#75b4a5"/></linearGradient>
+ <linearGradient id="lake" x2="0" y2="1"><stop stop-color="#2c9cc4"/><stop offset="1" stop-color="#124b70"/></linearGradient>
+ <pattern id="pixel" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 0h24v24H0z" fill="none" stroke="#ffffff" stroke-opacity=".045"/></pattern>
+</defs>
+<rect width="1200" height="780" fill="url(#sky)"/>
+<rect x="0" y="0" width="1200" height="780" fill="url(#pixel)"/>
+<circle cx="625" cy="335" r="90" fill="#ffe18b" opacity=".88"/>
+<path d="M0 430 170 260 290 380 420 205 580 420 720 225 890 415 1030 265 1200 420V780H0Z" fill="#395c73"/>
+<path d="m170 260 62 83-61-34-39 38 38-87Zm250-55 78 118-74-44-61 50 57-124Zm300 20 82 111-83-42-47 41 48-110Zm310 40 57 76-63-24-42 33 48-85Z" fill="#e1e6d1"/>
+<path d="M0 490 150 410 260 475 380 380 500 475 650 390 790 490 930 400 1080 470 1200 405V780H0Z" fill="#245b42"/>
+<path d="M0 550 150 505 260 555 430 475 570 555 740 470 900 550 1030 495 1200 550V780H0Z" fill="#327c45"/>
+<g fill="#17462f">
+ <path d="M55 490h34v98H55z"/><path d="M25 485h94v22H25zM38 457h68v28H38zM48 435h48v22H48z"/>
+ <path d="M170 515h30v92h-30z"/><path d="M145 508h80v22h-80zM158 480h55v28h-55zM168 460h35v20h-35z"/>
+ <path d="M1020 500h35v102h-35z"/><path d="M988 493h98v24h-98zM1003 464h68v29h-68zM1014 440h46v24h-46z"/>
+ <path d="M1120 530h28v80h-28z"/><path d="M1095 520h78v25h-78zM1108 493h52v27h-52z"/>
+</g>
+<path d="M0 610 250 570 470 605 690 555 880 600 1050 560 1200 595V780H0Z" fill="#805635"/>
+<path d="M0 600 240 558 465 592 690 545 880 589 1050 550 1200 585V620L1050 585 880 625 690 580 465 630 240 595 0 635Z" fill="#70bc4b"/>
+<path d="M350 530 790 530 940 640 860 780 290 780 215 635Z" fill="url(#lake)" opacity=".92"/>
+<path d="M340 620 520 635 690 622 860 650" stroke="#b9f0e7" stroke-opacity=".6" stroke-width="7" fill="none"/>
+<path d="M440 565v-90h20v-25h80v25h20v90Z" fill="#755238"/>
+<path d="M420 475h120v-35H420Z" fill="#a65f3b"/>
+<path d="M470 525v-45h30v45Z" fill="#f6c66b"/>
+<path d="M820 460h110v90H820Z" fill="#45465f"/><path d="M800 460h150v-35H800Z" fill="#666b84"/>
+<ellipse cx="875" cy="475" rx="34" ry="43" fill="#b56cff" opacity=".25"/>
+<ellipse cx="875" cy="475" rx="18" ry="28" fill="#c9a0ff"/><ellipse cx="875" cy="475" rx="9" ry="19" fill="#562d9b"/>
+<g transform="translate(600 485)">
+ <path d="M0 0h34v40H0z" fill="#d08a53"/><path d="M-4 -9h42v14H-4z" fill="#663c28"/>
+ <path d="M-8 40h50v75H-8z" fill="#315c90"/><path d="M-15 43h15v64h-15z" fill="#a43f3c"/>
+ <path d="M-5 112h18v44H-5zM23 112h18v44H23z" fill="#303845"/>
+ <path d="M39 52 75 15 83 22 49 65Z" fill="#755238"/><path d="M72 10 86 0 100 18 83 29Z" fill="#c5d6df"/>
+ <path d="M-2 55h47v13H-2z" fill="#b87840"/>
+</g>
+<text x="600" y="90" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="58" font-weight="1000" fill="#eef6eb" stroke="#12281b" stroke-width="8" paint-order="stroke">BERCRAFT 2D</text>
+<text x="600" y="130" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="18" font-weight="900" letter-spacing="8" fill="#e0f0d8">EXPLORÁ · CONSTRUÍ · SOBREVIVÍ</text>
+</svg>
