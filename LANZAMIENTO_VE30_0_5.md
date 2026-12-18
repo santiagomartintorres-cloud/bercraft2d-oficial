@@ -1,6 +1,8 @@
 # BerCraft 2D VE30.0.5 — Estado de lanzamiento
 
-**Estado: preparación, no lanzamiento público.**
+**Estado: desarrollo en curso. No lanzar todavía.**
+
+**Modelo elegido:** primera edición gratuita con donaciones voluntarias. Se activará únicamente cuando el juego esté terminado y aprobado en las pruebas finales.
 
 ## Ficha de producto propuesta
 
@@ -31,11 +33,12 @@ BerCraft 2D es un videojuego sandbox independiente en dos dimensiones. Explorá 
 - [ ] Calcular SHA-256 del EXE y conservarlo en el registro de publicación.
 - [ ] Completar y revisar licencia y aviso legal.
 - [ ] Auditar licencias de música, sonidos, tipografías, bibliotecas y recursos de terceros.
-- [ ] Configurar el canal de pagos y comprobar que el método de retiro esté disponible para la cuenta y país.
-- [ ] Decidir precio y moneda.
-- [ ] Publicar el producto y enlazar la tienda desde la web oficial.
+- [ ] Completar el desarrollo y cerrar la lista de funciones pendientes.
+- [ ] Configurar una opción de donación voluntaria, sin bloquear la descarga gratuita.
+- [ ] Comprobar que el método de cobro y retiro esté disponible para la cuenta y país.
+- [ ] Publicar el producto y enlazar la página oficial cuando se autorice el lanzamiento.
 
-## itch.io: configuración a evaluar
+## itch.io: opción para configurar al finalizar el desarrollo
 
 itch.io permite alojar archivos y vender juegos con un porcentaje de reparto abierto que el creador puede configurar. Ofrece dos modos: cobro directo mediante proveedores conectados por el vendedor, o cobros gestionados por itch.io con pagos posteriores. En el modo de pagos de itch.io, los retiros requieren entrevista fiscal validada, un saldo mínimo de USD 5 y un método de pago configurado; los ingresos suelen liberarse 7 días después de la compra y los retiros pasan por revisión. Revisar la elegibilidad y los métodos reales disponibles en la cuenta antes de publicar.
 
@@ -43,9 +46,11 @@ Enlaces oficiales:
 - Pagos y retiros: https://itch.io/docs/creators/payments
 - Página de creador: https://itch.io/game/new
 
-## Precio
+## Modelo de distribución elegido
 
-No se asigna precio en este borrador. Definirlo luego de evaluar el estado del producto, el público y los costos de cobro/retirada. Una opción de lanzamiento es una página de precio voluntario o una descarga gratuita con aporte opcional, si el creador lo decide.
+La primera edición será **gratuita**, con **donaciones voluntarias** para apoyar el desarrollo. La donación no será obligatoria y no bloqueará la descarga.
+
+No activar descargas ni donaciones hasta que el juego esté terminado, el instalador final se haya probado y la licencia y los recursos de terceros estén revisados.
 
 ## No publicar todavía
 
