@@ -1,0 +1,65 @@
+name: Reportar un error
+description: Ayudanos a reproducir y corregir un problema de BerCraft 2D.
+title: "[Error]: "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por probar BerCraft 2D. Completá lo que puedas. No adjuntes partidas guardadas, contraseñas ni datos personales.
+  - type: input
+    id: version
+    attributes:
+      label: Versión del juego
+      description: Indicá la versión que estás usando.
+      placeholder: "VE30.0.5"
+      value: "VE30.0.5"
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Versión de Windows
+      description: Por ejemplo, Windows 11 24H2.
+      placeholder: "Windows 10/11"
+    validations:
+      required: false
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: ¿Qué estabas haciendo?
+      description: Pasos para reproducir el problema.
+      placeholder: |
+        1. Abrí el juego.
+        2. Entré al mundo...
+        3. Ocurrió...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: ¿Qué esperabas que ocurriera?
+      placeholder: Describí el resultado esperado.
+    validations:
+      required: false
+  - type: textarea
+    id: actual
+    attributes:
+      label: ¿Qué ocurrió realmente?
+      placeholder: Describí el error o comportamiento observado.
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Información adicional (opcional)
+      description: Mensajes de error o pasos adicionales. Revisá que no incluyan datos personales.
+    validations:
+      required: false
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Confirmación
+      options:
+        - label: Revisé que mi reporte no incluya contraseñas, información personal ni archivos de mis mundos.
+          required: true
